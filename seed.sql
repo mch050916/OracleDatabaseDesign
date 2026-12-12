@@ -56,7 +56,8 @@ INSERT INTO manifest VALUES (1, 2, 1, 102, TIMESTAMP '2026-01-10 13:05:00');
 INSERT INTO manifest VALUES (1, 3, 1, 102, TIMESTAMP '2026-01-10 13:06:00');
 INSERT INTO manifest VALUES (1, 6, 1, 101, TIMESTAMP '2026-01-10 14:40:00');
 INSERT INTO manifest VALUES (2, 4, 3, 202, TIMESTAMP '2026-02-01 12:15:00');
-INSERT INTO manifest VALUES (2, 5, 3, 202, NULL);  -- booked, not yet boarded: no guardian check-in
+-- Ben is booked but hasn't boarded yet.
+INSERT INTO manifest VALUES (2, 5, 3, 202, NULL);
 INSERT INTO manifest VALUES (3, 6, 1, 201, NULL);
 
 -- Seed rows used explicit ids; move each identity past them.
