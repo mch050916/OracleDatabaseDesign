@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Oracle Database Free
+        run: |
+          chmod -R a+rwX .
+          docker run -d --name oracle -v "$PWD:/work" -w /work \
+            -e ORACLE_PASSWORD=ci -e APP_USER=cruise -e APP_USER_PASSWORD=cruise \
+            gvenzl/oracle-free:23-slim-faststart
+          timeout 300 bash -c 'until docker logs oracle 2>&1 | grep -q "DATABASE IS READY TO USE"; do sleep 5; done'
+
+      - name: Original assignment schema still creates
+        run: |
+          docker exec -w /work/original oracle sh -c 'echo exit | sqlplus -s cruise/cruise@localhost/FREEPDB1 @oo_schema.sql' | tee original.log
+          # Its DROP TABLE statements fail on an empty database; anything else is a real error.
+          if grep -E 'ORA-|SP2-' original.log | grep -v 'ORA-00942'; then exit 1; fi
+
+      - name: Revised schema, sample data, constraint tests and reports
+        run: docker exec oracle sqlplus -s cruise/cruise@localhost/FREEPDB1 @run_all.sql | tee run.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-output
+          path: '*.log'

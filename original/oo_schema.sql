@@ -3,11 +3,7 @@
 --   site:      Oracle Database 12c
 --   type:      Oracle Database 12c
 
-set echo on 
-SPOOL oo_schema_output.txt
 
---student id: 33413126
---student name: Cheuk Hin Chester Man
 
 DROP TABLE ADDRESS CASCADE CONSTRAINTS 
 ;
@@ -412,7 +408,6 @@ ALTER TABLE PASSENGER
     ) 
 ;
 
-SPOOL off 
 set echo off 
 
 -- Oracle SQL Developer Data Modeler Summary Report: 

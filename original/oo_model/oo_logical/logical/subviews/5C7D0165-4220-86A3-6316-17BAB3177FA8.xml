@@ -16,7 +16,6 @@
 <showAllDetails>false</showAllDetails>
 <showElements>true</showElements>
 <propertyMap>
-<property name="Student ID" value="33413126"/>
 </propertyMap>
 <objectViews>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="0D7B3E74-A5DD-A250-2A46-DA1F561AE79D" otype="Entity" vid="BC18694B-D1A8-1270-5A53-89772EB46E58">
