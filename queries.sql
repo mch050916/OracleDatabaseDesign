@@ -1,5 +1,13 @@
 -- Reports over the sample data.
-set pagesize 100 linesize 200
+set pagesize 100 linesize 160
+column cruise_name   format a16
+column ship_name     format a14
+column port_name     format a10
+column country_name  format a12
+column minor         format a14
+column guardian      format a14
+column operator_name format a24
+column passenger     format a14
 ALTER SESSION SET nls_date_format = 'DD-Mon HH24:MI';
 
 PROMPT 1. Itinerary for every cruise, in stop order

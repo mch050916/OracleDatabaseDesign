@@ -30,7 +30,7 @@ erDiagram
 | File | Does |
 |---|---|
 | [`schema.sql`](schema.sql) | Ten tables with primary, foreign, unique and check constraints, plus indexes on the foreign keys. |
-| [`seed.sql`](seed.sql) | Two operators, three ships, three cruises with itineraries, and six passengers, including two children travelling with guardians. |
+| [`seed.sql`](seed.sql) | Two operators, three ships, three cruises with itineraries, and six passengers. Two are children, and one of them is booked on a cruise without their guardian so report 3 has something to flag. |
 | [`tests.sql`](tests.sql) | 12 constraint tests. Each bad row must be rejected with the expected Oracle error, and each good row accepted. |
 | [`queries.sql`](queries.sql) | Reports: itineraries, beds booked per cruise, minors whose guardian isn't on the same cruise, revenue per operator, and repeat passengers. |
 

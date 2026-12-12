@@ -59,6 +59,8 @@ INSERT INTO manifest VALUES (2, 4, 3, 202, TIMESTAMP '2026-02-01 12:15:00');
 -- Ben is booked but hasn't boarded yet.
 INSERT INTO manifest VALUES (2, 5, 3, 202, NULL);
 INSERT INTO manifest VALUES (3, 6, 1, 201, NULL);
+-- Lily is booked on the weekend cruise without a parent; report 3 flags it.
+INSERT INTO manifest VALUES (3, 3, 1, 201, NULL);
 
 -- Seed rows used explicit ids; move each identity past them.
 BEGIN
